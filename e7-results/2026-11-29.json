@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-29",
+  "ts": "2026-11-29T04:07:07+0000",
+  "elapsed_s": 17.7,
+  "discovered": 3,
+  "probed": 3,
+  "config_ok_count": 0,
+  "candidates": [],
+  "aborted": false,
+  "records": [
+    {
+      "domain": "https://speed.teaartcloud.com",
+      "fetch_ok": false,
+      "raw_status": 200,
+      "raw_bytes": 2287,
+      "verify": true,
+      "invite": true,
+      "recaptcha": true,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": true,
+      "config_ok": false,
+      "reason": "config_not_json",
+      "source": "discovery:askahh"
+    },
+    {
+      "domain": "https://xinv3.860888.xyz",
+      "fetch_ok": true,
+      "raw_status": 200,
+      "raw_bytes": 482,
+      "verify": true,
+      "invite": true,
+      "recaptcha": false,
+      "whitelist": [
+        "gmail.com",
+        "yahoo.com",
+        "outlook.com"
+      ],
+      "api_prefix": "",
+      "validator_blocked": true,
+      "config_ok": false,
+      "reason": "invite_force",
+      "source": "discovery:telegram"
+    },
+    {
+      "domain": "https://dash.hikazuki.net",
+      "fetch_ok": false,
+      "raw_status": 200,
+      "raw_bytes": 4837,
+      "verify": true,
+      "invite": true,
+      "recaptcha": true,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": true,
+      "config_ok": false,
+      "reason": "config_not_json",
+      "source": "discovery:telegram"
+    }
+  ]
+}
