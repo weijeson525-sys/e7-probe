@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-01",
+  "ts": "2026-12-01T12:31:11+0000",
+  "elapsed_s": 28.5,
+  "discovered": 5,
+  "probed": 5,
+  "config_ok_count": 2,
+  "candidates": [
+    "https://x.911567.xyz",
+    "https://12yuan.top"
+  ],
+  "aborted": false,
+  "records": [
+    {
+      "domain": "https://cainiao444.top",
+      "fetch_ok": false,
+      "raw_status": 404,
+      "raw_bytes": 0,
+      "verify": true,
+      "invite": true,
+      "recaptcha": true,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": true,
+      "config_ok": false,
+      "reason": "config_unreachable",
+      "source": "discovery:ygpy"
+    },
+    {
+      "domain": "https://love.meowcloud.cyou",
+      "fetch_ok": false,
+      "raw_status": 404,
+      "raw_bytes": 0,
+      "verify": true,
+      "invite": true,
+      "recaptcha": true,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": true,
+      "config_ok": false,
+      "reason": "config_unreachable",
+      "source": "discovery:ygpy"
+    },
+    {
+      "domain": "https://x.911567.xyz",
+      "fetch_ok": true,
+      "raw_status": 200,
+      "raw_bytes": 450,
+      "verify": false,
+      "invite": false,
+      "recaptcha": false,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": false,
+      "config_ok": true,
+      "reason": "config_ok",
+      "source": "discovery:telegram"
+    },
+    {
+      "domain": "https://tre.treeee.top",
+      "fetch_ok": false,
+      "raw_status": 200,
+      "raw_bytes": 697,
+      "verify": true,
+      "invite": true,
+      "recaptcha": true,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": true,
+      "config_ok": false,
+      "reason": "config_not_json",
+      "source": "discovery:telegram"
+    },
+    {
+      "domain": "https://12yuan.top",
+      "fetch_ok": true,
+      "raw_status": 200,
+      "raw_bytes": 438,
+      "verify": false,
+      "invite": false,
+      "recaptcha": false,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": false,
+      "config_ok": true,
+      "reason": "config_ok",
+      "source": "discovery:telegram"
+    }
+  ]
+}
