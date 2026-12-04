@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-04",
+  "ts": "2026-12-04T11:46:53+0000",
+  "elapsed_s": 28.0,
+  "discovered": 5,
+  "probed": 5,
+  "config_ok_count": 1,
+  "candidates": [
+    "https://dash.tigor.io"
+  ],
+  "aborted": false,
+  "records": [
+    {
+      "domain": "https://aoxnet.xyz",
+      "fetch_ok": false,
+      "raw_status": 404,
+      "raw_bytes": 0,
+      "verify": true,
+      "invite": true,
+      "recaptcha": true,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": true,
+      "config_ok": false,
+      "reason": "config_unreachable",
+      "source": "discovery:telegram"
+    },
+    {
+      "domain": "https://dash.tigor.io",
+      "fetch_ok": true,
+      "raw_status": 200,
+      "raw_bytes": 471,
+      "verify": false,
+      "invite": false,
+      "recaptcha": false,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": false,
+      "config_ok": true,
+      "reason": "config_ok",
+      "source": "discovery:telegram"
+    },
+    {
+      "domain": "https://huahuafacai.com",
+      "fetch_ok": true,
+      "raw_status": 200,
+      "raw_bytes": 408,
+      "verify": false,
+      "invite": true,
+      "recaptcha": false,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": true,
+      "config_ok": false,
+      "reason": "invite_force",
+      "source": "discovery:telegram"
+    },
+    {
+      "domain": "https://aoxlink.xyz",
+      "fetch_ok": false,
+      "raw_status": 404,
+      "raw_bytes": 0,
+      "verify": true,
+      "invite": true,
+      "recaptcha": true,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": true,
+      "config_ok": false,
+      "reason": "config_unreachable",
+      "source": "discovery:telegram"
+    },
+    {
+      "domain": "https://sunyc.uk",
+      "fetch_ok": false,
+      "raw_status": 404,
+      "raw_bytes": 0,
+      "verify": true,
+      "invite": true,
+      "recaptcha": true,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": true,
+      "config_ok": false,
+      "reason": "config_unreachable",
+      "source": "discovery:telegram"
+    }
+  ]
+}

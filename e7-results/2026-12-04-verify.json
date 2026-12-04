@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-04",
+  "verified_at": "2026-12-04T11:46:56Z",
+  "total_candidates": 1,
+  "usable_nodes": 0,
+  "emailnator_diag": {
+    "reachable": true,
+    "status": 200,
+    "error": null,
+    "set_cookie_count": 0,
+    "xsrf_in_headers": false,
+    "challenge_markers": []
+  },
+  "sites": [
+    {
+      "domain": "https://dash.tigor.io",
+      "registered": true,
+      "free_plan": false,
+      "sub_present": true,
+      "nodes_total": 0,
+      "nodes_reachable": 0,
+      "reason": "sub_fetch_empty",
+      "duration_s": 2.2
+    }
+  ]
+}
