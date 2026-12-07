@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-07",
+  "verified_at": "2026-12-07T04:49:30Z",
+  "total_candidates": 5,
+  "usable_nodes": 58,
+  "emailnator_diag": {
+    "reachable": true,
+    "status": 200,
+    "error": null,
+    "set_cookie_count": 0,
+    "xsrf_in_headers": false,
+    "challenge_markers": []
+  },
+  "sites": [
+    {
+      "domain": "https://mauerfall.uk",
+      "registered": false,
+      "free_plan": null,
+      "sub_present": false,
+      "nodes_total": 0,
+      "nodes_reachable": 0,
+      "reason": "register_failed",
+      "duration_s": 0.9
+    },
+    {
+      "domain": "https://jc.xnpay.top",
+      "registered": false,
+      "free_plan": null,
+      "sub_present": false,
+      "nodes_total": 0,
+      "nodes_reachable": 0,
+      "reason": "register_failed",
+      "duration_s": 16.7
+    },
+    {
+      "domain": "https://sub.babayun91.com",
+      "registered": false,
+      "free_plan": null,
+      "sub_present": false,
+      "nodes_total": 0,
+      "nodes_reachable": 0,
+      "reason": "register_failed",
+      "duration_s": 7.0
+    },
+    {
+      "domain": "https://huahaiyun.online",
+      "registered": true,
+      "free_plan": false,
+      "sub_present": true,
+      "nodes_total": 58,
+      "nodes_reachable": 58,
+      "reason": "ok",
+      "duration_s": 12.0
+    },
+    {
+      "domain": "https://huahaiyun.linhai666.org",
+      "registered": false,
+      "free_plan": null,
+      "sub_present": false,
+      "nodes_total": 0,
+      "nodes_reachable": 0,
+      "reason": "register_failed",
+      "duration_s": 9.1
+    }
+  ]
+}
