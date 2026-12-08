@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-08",
+  "ts": "2026-12-08T08:45:53+0000",
+  "elapsed_s": 14.7,
+  "discovered": 2,
+  "probed": 2,
+  "config_ok_count": 0,
+  "candidates": [],
+  "aborted": false,
+  "records": [
+    {
+      "domain": "https://pigsgo.com",
+      "fetch_ok": false,
+      "raw_status": 0,
+      "raw_bytes": 0,
+      "verify": true,
+      "invite": true,
+      "recaptcha": true,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": true,
+      "config_ok": false,
+      "reason": "config_unreachable",
+      "source": "discovery:telegram"
+    },
+    {
+      "domain": "https://140.83.81.157",
+      "fetch_ok": false,
+      "raw_status": 404,
+      "raw_bytes": 0,
+      "verify": true,
+      "invite": true,
+      "recaptcha": true,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": true,
+      "config_ok": false,
+      "reason": "config_unreachable",
+      "source": "discovery:telegram"
+    }
+  ]
+}
