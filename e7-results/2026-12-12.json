@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-12",
+  "ts": "2026-12-12T12:37:12+0000",
+  "elapsed_s": 13.5,
+  "discovered": 1,
+  "probed": 1,
+  "config_ok_count": 0,
+  "candidates": [],
+  "aborted": false,
+  "records": [
+    {
+      "domain": "https://home.taiji.lol",
+      "fetch_ok": false,
+      "raw_status": 200,
+      "raw_bytes": 54,
+      "verify": true,
+      "invite": true,
+      "recaptcha": true,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": true,
+      "config_ok": false,
+      "reason": "config_not_json",
+      "source": "discovery:ygpy"
+    }
+  ]
+}
