@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-14",
+  "verified_at": "2026-12-14T11:16:40Z",
+  "total_candidates": 10,
+  "usable_nodes": 5,
+  "emailnator_diag": {
+    "reachable": true,
+    "status": 200,
+    "error": null,
+    "set_cookie_count": 0,
+    "xsrf_in_headers": false,
+    "challenge_markers": []
+  },
+  "sites": [
+    {
+      "domain": "https://baipiaojichang.cv",
+      "registered": false,
+      "free_plan": null,
+      "sub_present": false,
+      "nodes_total": 0,
+      "nodes_reachable": 0,
+      "reason": "register_failed",
+      "duration_s": 0.4
+    },
+    {
+      "domain": "https://netwifi.ru",
+      "registered": true,
+      "free_plan": false,
+      "sub_present": true,
+      "nodes_total": 0,
+      "nodes_reachable": 0,
+      "reason": "no_nodes_in_sub",
+      "duration_s": 4.8
+    },
+    {
+      "domain": "https://backup-test.bihu1987.xyz",
+      "registered": true,
+      "free_plan": false,
+      "sub_present": true,
+      "nodes_total": 0,
+      "nodes_reachable": 0,
+      "reason": "sub_fetch_empty",
+      "duration_s": 12.4
+    },
+    {
+      "domain": "https://novelforge.cn",
+      "registered": false,
+      "free_plan": null,
+      "sub_present": false,
+      "nodes_total": 0,
+      "nodes_reachable": 0,
+      "reason": "register_failed",
+      "duration_s": 0.7
+    },
+    {
+      "domain": "https://hemboc.store",
+      "registered": false,
+      "free_plan": null,
+      "sub_present": false,
+      "nodes_total": 0,
+      "nodes_reachable": 0,
+      "reason": "register_failed",
+      "duration_s": 123.1
+    },
+    {
+      "domain": "https://vpn.aipassly.com",
+      "registered": true,
+      "free_plan": false,
+      "sub_present": true,
+      "nodes_total": 0,
+      "nodes_reachable": 0,
+      "reason": "sub_fetch_empty",
+      "duration_s": 8.3
+    },
+    {
+      "domain": "https://hemboc.online",
+      "registered": false,
+      "free_plan": null,
+      "sub_present": false,
+      "nodes_total": 0,
+      "nodes_reachable": 0,
+      "reason": "register_failed",
+      "duration_s": 123.0
+    },
+    {
+      "domain": "https://juzivpn.icu",
+      "registered": true,
+      "free_plan": false,
+      "sub_present": true,
+      "nodes_total": 7,
+      "nodes_reachable": 5,
+      "reason": "ok",
+      "duration_s": 11.9
+    },
+    {
+      "domain": "https://sitnet.cc",
+      "registered": false,
+      "free_plan": null,
+      "sub_present": false,
+      "nodes_total": 0,
+      "nodes_reachable": 0,
+      "reason": "register_failed",
+      "duration_s": 1.3
+    },
+    {
+      "domain": "https://maodie.win",
+      "registered": false,
+      "free_plan": null,
+      "sub_present": false,
+      "nodes_total": 0,
+      "nodes_reachable": 0,
+      "reason": "register_failed",
+      "duration_s": 1.0
+    }
+  ]
+}
