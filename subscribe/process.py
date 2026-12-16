@@ -12,6 +12,7 @@ import re
 import sys
 import time
 import traceback
+import urllib.parse
 
 import executable
 import location
@@ -48,10 +49,8 @@ def load_configs(
 
     raw = {}
     try:
-        if re.match(
-            r"^(https?:\/\/(([a-zA-Z0-9]+-?)+[a-zA-Z0-9]+\.)+[a-zA-Z]+)(:\d+)?(\/.*)?(\?.*)?(#.*)?$",
-            url,
-        ):
+        parsed = urllib.parse.urlsplit(url or "")
+        if parsed.scheme in ("http", "https") and parsed.hostname:
             headers = {"User-Agent": utils.USER_AGENT, "Referer": url}
             content = utils.http_get(url=url, headers=headers, retry=max(retry, 1), timeout=120)
             if not content:

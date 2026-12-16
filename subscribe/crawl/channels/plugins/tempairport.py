@@ -202,8 +202,11 @@ def load(
 
         # 去重
         if unregisters:
-            data = {x[0]: [x[1], x[2]] for x in unregisters}
-            unregisters = [[k, v[0], v[1]] for k, v in data.items()]
+            deduped = {}
+            for task in unregisters:
+                if task[0] not in deduped or len(task) > len(deduped[task[0]]):
+                    deduped[task[0]] = task
+            unregisters = list(deduped.values())
 
         return exists, unregisters, unknowns, rawdata
     except:

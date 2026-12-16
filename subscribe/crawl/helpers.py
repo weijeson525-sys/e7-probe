@@ -256,7 +256,7 @@ def check_status(
 
         lines = [line for line in content.splitlines() if line.strip()]
         if lines and all(airport.AirPort.check_protocol(line) for line in lines):
-            return True, False
+            return is_expired(header=subscription, remain=remain, spare_time=spare_time, tolerance=tolerance)
         return False, True
     except urllib.error.HTTPError as e:
         try:

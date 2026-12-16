@@ -29,8 +29,10 @@ overwriting it, so candidates from the earlier round are not lost.
 Records contain structure and status codes only: no email, password,
 token, cookie or subscription-link contents.
 """
+import ipaddress
 import json
 import os
+import socket
 import sys
 import time
 import urllib.error
@@ -65,6 +67,53 @@ def log(msg):
     print(f"{time.strftime('%H:%M:%S')} {msg}", flush=True)
 
 
+_FAKE_IP_NET = ipaddress.ip_network("198.18.0.0/15")
+
+
+def _addr_is_public(addr) -> bool:
+    # 198.18.0.0/15 is the fake-ip range used by local proxy DNS; the
+    # connection still goes to the real public host via the proxy.
+    return addr.is_global or addr in _FAKE_IP_NET
+
+
+def _host_literal_ok(host: str) -> bool:
+    """Reject localhost / non-public IP literals without resolving."""
+    if not host or host == "localhost" or host.endswith(".localhost") or host.endswith(".local"):
+        return False
+    try:
+        return _addr_is_public(ipaddress.ip_address(host))
+    except ValueError:
+        return True  # a DNS name; resolved addresses checked separately
+
+
+def _host_is_public(host: str) -> bool:
+    """SSRF guard: discovered domains are untrusted. Every resolved
+    address must be public before we fetch the config endpoint."""
+    if not _host_literal_ok(host):
+        return False
+    try:
+        infos = socket.getaddrinfo(host, 443, proto=socket.IPPROTO_TCP)
+    except Exception:
+        return False
+    if not infos:
+        return False
+    for info in infos:
+        try:
+            if not _addr_is_public(ipaddress.ip_address(info[4][0])):
+                return False
+        except ValueError:
+            return False
+    return True
+
+
+class _PublicRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        host = (urllib.parse.urlsplit(newurl).hostname or "").lower()
+        if not _host_literal_ok(host):
+            raise urllib.error.URLError("redirect to non-public host refused")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def norm_domain(raw):
     raw = (raw or "").strip()
     if not raw:
@@ -76,7 +125,7 @@ def norm_domain(raw):
     except Exception:
         return ""
     host = (p.hostname or "").lower()
-    if not host or host in NON_PANEL_HOSTS:
+    if not host or host in NON_PANEL_HOSTS or not _host_literal_ok(host):
         return ""
     if host.startswith("www."):
         host = host[4:]
@@ -213,7 +262,10 @@ def raw_fetch(domain, prefix):
     url = f"{domain}{prefix}guest/comm/config"
     req = urllib.request.Request(url=url, headers=dict(utils.DEFAULT_HTTP_HEADERS))
     try:
-        with urllib.request.urlopen(req, timeout=8, context=utils.CTX) as resp:
+        opener = urllib.request.build_opener(
+            _PublicRedirectHandler(), urllib.request.HTTPSHandler(context=utils.CTX)
+        )
+        with opener.open(req, timeout=8) as resp:
             body = resp.read()
             try:
                 text = body.decode("utf-8")
@@ -247,6 +299,9 @@ def config_gate(domain):
            "raw_bytes": 0, "verify": None, "invite": None, "recaptcha": None,
            "whitelist": None, "api_prefix": None, "validator_blocked": None,
            "config_ok": False, "reason": ""}
+    if not _host_is_public(urllib.parse.urlsplit(domain).hostname or ""):
+        rec["reason"] = "non_public_or_unresolvable_host"
+        return rec
     blocked_status = None
     for prefix in PREFIXES:
         raw = raw_fetch(domain, prefix)

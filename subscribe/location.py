@@ -15,6 +15,7 @@ import ssl
 import subprocess
 import time
 import urllib.parse
+import urllib.request
 from collections import defaultdict
 from dataclasses import dataclass
 from functools import partial
@@ -405,13 +406,17 @@ def download(url: str, filepath: str, filename: str, retry: int = 3) -> bool:
         os.makedirs(filepath)
 
     fullpath = os.path.join(filepath, filename)
-    if os.path.exists(fullpath) and os.path.isfile(fullpath):
-        os.remove(fullpath)
-
-    # download target file from github release to fullpath
+    # Download beside the target and atomically replace it only on
+    # success, so a failed download never destroys a usable old file.
+    tmppath = f"{fullpath}.part-{os.getpid()}"
     try:
-        urllib.request.urlretrieve(url=url, filename=fullpath)
+        urllib.request.urlretrieve(url=url, filename=tmppath)
+        os.replace(tmppath, fullpath)
     except Exception:
+        try:
+            os.remove(tmppath)
+        except OSError:
+            pass
         return download(url, filepath, filename, retry - 1)
 
     logger.info(f"download file {filename} to {fullpath} success")

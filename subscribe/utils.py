@@ -30,9 +30,14 @@ from logger import logger
 from tqdm import tqdm
 from urlvalidator import isurl
 
+# CTX deliberately skips certificate verification: it is used to probe
+# untrusted airport panels, many of which serve broken/self-signed certs,
+# with throwaway credentials. Never use it for credential-bearing requests
+# to known APIs (push targets, etc.) -- use VERIFIED_CTX there.
 CTX = ssl.create_default_context()
 CTX.check_hostname = False
 CTX.verify_mode = ssl.CERT_NONE
+VERIFIED_CTX = ssl.create_default_context()
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36"
@@ -100,16 +105,29 @@ def http_get(
     timeout = max(1, timeout)
     length = None if max_size is None or max_size <= 0 else max_size
 
-    try:
-        url = encoding_url(url=url)
-        if params and isinstance(params, dict):
-            data = urllib.parse.urlencode(params)
-            if "?" in url:
-                url += f"&{data}"
-            else:
-                url += f"?{data}"
+    request_url = encoding_url(url=url)
+    if params and isinstance(params, dict):
+        data = urllib.parse.urlencode(params)
+        request_url += f"&{data}" if "?" in request_url else f"?{data}"
 
-        request = urllib.request.Request(url=url, headers=headers)
+    def _retry() -> str:
+        time.sleep(interval)
+        # Retry with the original url+params, not request_url, so params
+        # are not appended a second time.
+        return http_get(
+            url=url,
+            headers=headers,
+            params=params,
+            retry=retry - 1,
+            proxy=proxy,
+            interval=interval,
+            timeout=timeout,
+            trace=trace,
+            max_size=length,
+        )
+
+    try:
+        request = urllib.request.Request(url=request_url, headers=headers)
         if proxy and (proxy.startswith("https://") or proxy.startswith("http://")):
             host, protocal = "", ""
             if proxy.startswith("https://"):
@@ -123,54 +141,33 @@ def http_get(
         status_code = response.getcode()
         try:
             content = str(content, encoding="utf8")
-        except:
+        except Exception:
             content = gzip.decompress(content).decode("utf8")
         if status_code != 200:
             if trace:
                 logger.error(f"request failed, url: {hide(url)}, code: {status_code}, message: {content}")
-
             return ""
-
         return content
-    except urllib.error.URLError as e:
-        if isinstance(e.reason, (socket.timeout, ssl.SSLError)):
-            time.sleep(interval)
-            return http_get(
-                url=url,
-                headers=headers,
-                params=params,
-                retry=retry - 1,
-                proxy=proxy,
-                interval=interval,
-                timeout=timeout,
-                max_size=length,
-            )
-        else:
-            return ""
-    except Exception as e:
+    except urllib.error.HTTPError as e:
+        # HTTPError is a URLError subclass, so it must be handled first;
+        # otherwise the 503 retry below is unreachable.
         if trace:
             logger.error(f"request failed, url: {hide(url)}, message: \n{traceback.format_exc()}")
-
-        if isinstance(e, urllib.error.HTTPError):
-            try:
-                message = str(e.read(), encoding="utf8")
-            except:
-                message = "unknown error"
-
-            if e.code != 503 or "token" in message:
-                return ""
-
-        time.sleep(interval)
-        return http_get(
-            url=url,
-            headers=headers,
-            params=params,
-            retry=retry - 1,
-            proxy=proxy,
-            interval=interval,
-            timeout=timeout,
-            max_size=length,
-        )
+        try:
+            message = str(e.read(), encoding="utf8")
+        except Exception:
+            message = "unknown error"
+        if e.code != 503 or "token" in message:
+            return ""
+        return _retry()
+    except urllib.error.URLError as e:
+        if isinstance(e.reason, (socket.timeout, ssl.SSLError)):
+            return _retry()
+        return ""
+    except Exception:
+        if trace:
+            logger.error(f"request failed, url: {hide(url)}, message: \n{traceback.format_exc()}")
+        return _retry()
 
 
 def extract_domain(url: str, include_protocal: bool = False) -> str:
@@ -206,20 +203,19 @@ def cmd(command: list[str], output: bool = False) -> tuple[bool, str]:
     if command is None or len(command) == 0:
         return False, ""
 
-    p = (
-        subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        if output
-        else subprocess.Popen(command)
-    )
-    p.wait()
-
-    success, content = p.returncode == 0, ""
     if output:
+        p = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        # communicate() drains the pipe while waiting; wait()-then-read
+        # deadlocks once output exceeds the pipe buffer.
+        raw, _ = p.communicate()
         try:
-            content = p.stdout.read().decode("utf8")
-        except:
+            content = raw.decode("utf8")
+        except Exception:
             content = ""
-    return success, content
+        return p.returncode == 0, content
+    p = subprocess.Popen(command)
+    p.wait()
+    return p.returncode == 0, ""
 
 
 def chmod(binfile: str) -> None:
@@ -270,13 +266,10 @@ def encoding_url(url: str) -> str:
         # 处理查询参数部分，保留查询参数的结构
         if query and re.search("[\u4e00-\u9fa5]", query):
             # 解析查询参数
-            query_dict = urllib.parse.parse_qs(query)
-            # 对每个参数值进行URL编码
-            encoded_query_dict = {}
-            for key, values in query_dict.items():
-                encoded_query_dict[key] = [urllib.parse.quote(v, safe="") for v in values]
-            # 重新组合查询参数
-            query = urllib.parse.urlencode(encoded_query_dict, doseq=True)
+            # urlencode already percent-encodes; pre-quoting values would
+            # double-encode them (% -> %25).
+            query_dict = urllib.parse.parse_qs(query, keep_blank_values=True)
+            query = urllib.parse.urlencode(query_dict, doseq=True)
 
         # 处理片段部分
         if fragment and re.search("[\u4e00-\u9fa5]", fragment):

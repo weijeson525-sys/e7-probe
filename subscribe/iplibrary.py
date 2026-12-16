@@ -97,11 +97,13 @@ def _parse_egress_ipv4(content: object) -> str:
             if ip:
                 return ip
 
-    # Cloudflare trace lists h=1.1.1.1 before ip=; prefer the ip field
-    for match in re.finditer(r"(?im)^ip=([0-9.]+)\s*$", text):
-        ip = _valid_public_ipv4(match.group(1))
-        if ip:
-            return ip
+    # Cloudflare trace lists h=1.1.1.1 before ip=; the ip field is
+    # authoritative. If it is not a public IPv4 (e.g. an IPv6 egress),
+    # return "" so the caller tries another service instead of mistaking
+    # h= (the server address) for the egress address.
+    match = re.search(r"(?im)^ip=([^\s]+)\s*$", text)
+    if match:
+        return _valid_public_ipv4(match.group(1))
 
     for match in _IPV4_RE.finditer(text):
         ip = _valid_public_ipv4(match.group(0))

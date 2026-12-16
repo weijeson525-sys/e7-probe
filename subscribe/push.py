@@ -78,7 +78,7 @@ class PushTo(object):
 
         try:
             request = urllib.request.Request(url=url, data=data, headers=headers, method=self.method)
-            response = urllib.request.urlopen(request, timeout=60, context=utils.CTX)
+            response = urllib.request.urlopen(request, timeout=60, context=utils.VERIFIED_CTX)
             if self._is_success(response):
                 logger.info(f"[PushSuccess] push subscribes information to {self.name} successed, group=[{group}]")
                 return True
@@ -98,8 +98,11 @@ class PushTo(object):
                         message = e.read().decode("utf-8", errors="replace")
                     except Exception:
                         message = "cannot read error messgae from response"
+                    # Never log url/message/data: they can carry tokens or
+                    # the full subscription content being pushed.
                     logger.error(
-                        f"[PushError] request failed, code: {code}, url: {url}, message: {message}, data: {data}"
+                        f"[PushError] request failed, code: {code}, name: {self.name}, "
+                        f"request_bytes: {len(data) if data else 0}, response_bytes: {len(message)}"
                     )
             except Exception:
                 logger.error(f"[PushError] failed to process exception: {traceback.format_exc()}")
@@ -108,7 +111,7 @@ class PushTo(object):
 
             retry -= 1
             if retry > 0:
-                return self.push_to(content, item, group, retry)
+                return self.push_to(content, item, group, retry, **kwargs)
 
             return False
 

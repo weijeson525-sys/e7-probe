@@ -26,6 +26,7 @@ within 3s. It is a liveness proxy, not a full Mihomo protocol check.
 """
 import base64
 import concurrent.futures
+import ipaddress
 import json
 import logging
 import os
@@ -104,13 +105,37 @@ def parse_hostport(uri: str):
         return None
 
 
+_FAKE_IP_NET = ipaddress.ip_network("198.18.0.0/15")
+
+
 def tcp_probe(hostport, timeout: float = 3.0) -> bool:
+    """Connect only to public addresses. Node URIs come from untrusted
+    subscriptions, so resolve first, reject loopback/private/link-local/
+    reserved targets, and connect to the validated IP (no re-resolution,
+    so no DNS-rebinding window). 198.18.0.0/15 fake-ip is allowed: it is
+    local proxy DNS mapping, not an internal service."""
     host, port = hostport
+    if not host or host.lower() == "localhost" or host.lower().endswith((".localhost", ".local")):
+        return False
     try:
-        with socket.create_connection((host, port), timeout=timeout):
-            return True
+        infos = socket.getaddrinfo(host, port, proto=socket.IPPROTO_TCP)
     except Exception:
         return False
+    for family, socktype, proto, _canon, sockaddr in infos:
+        try:
+            addr = ipaddress.ip_address(sockaddr[0])
+        except ValueError:
+            continue
+        if not (addr.is_global or addr in _FAKE_IP_NET):
+            continue
+        try:
+            with socket.socket(family, socktype, proto) as sock:
+                sock.settimeout(timeout)
+                sock.connect(sockaddr)
+                return True
+        except Exception:
+            continue
+    return False
 
 
 def probe_nodes(uris: list[str]) -> int:

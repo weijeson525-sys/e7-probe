@@ -17,6 +17,13 @@ EXTRA_REGEX = r"https?://(?:[a-zA-Z0-9\u4e00-\u9fa5\-]+\.)+[a-zA-Z0-9\u4e00-\u9f
 PROTOCOL_REGEX = r"(?:vmess|trojan|ss|ssr|snell|hysteria2|vless|hysteria|tuic|anytls)://[a-zA-Z0-9:.?+=@%&#_\-/]{10,}"
 
 
+def _normalize_node_uri(uri: str) -> str:
+    """Lowercase only the scheme; credentials/Base64 payloads are case-sensitive."""
+    uri = uri.strip()
+    scheme, sep, rest = uri.partition("://")
+    return f"{scheme.lower()}{sep}{rest}" if sep else uri
+
+
 def extract_subscribes(
     content: str,
     push_to: list[str] | None = None,
@@ -48,12 +55,12 @@ def extract_subscribes(
                     pattern = f"{SUB_REGEX}|{EXTRA_REGEX}|{include}"
                 else:
                     pattern = f"{SUB_REGEX}|{EXTRA_REGEX}{include}"
-                found = re.findall(pattern, content, flags=re.I)
+                found = [m.group(0) for m in re.finditer(pattern, content, flags=re.I)]
             except Exception:
                 logger.error(f"[ExtractError] maybe pattern include exists some problems, include: {include}")
-                found = re.findall(f"{SUB_REGEX}|{EXTRA_REGEX}", content)
+                found = [m.group(0) for m in re.finditer(f"{SUB_REGEX}|{EXTRA_REGEX}", content, flags=re.I)]
         else:
-            found = re.findall(f"{SUB_REGEX}|{EXTRA_REGEX}", content, flags=re.I)
+            found = [m.group(0) for m in re.finditer(f"{SUB_REGEX}|{EXTRA_REGEX}", content, flags=re.I)]
 
         try:
             parts = re.findall(
@@ -124,7 +131,7 @@ def extract_subscribes(
             try:
                 groups = re.findall(PROTOCOL_REGEX, content, flags=re.I)
                 if groups:
-                    uris.extend([x.lower().strip() for x in groups if x])
+                    uris.extend([_normalize_node_uri(x) for x in groups if x])
             except Exception:
                 logger.error("[ExtractError] failed to extract single proxy")
 

@@ -109,7 +109,7 @@ def executewrapper(task_conf: TaskConfig) -> tuple[int, list[dict[str, object]]]
 
 
 def liveness_fillter(proxies: list[dict[str, object]]) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
-    if not list:
+    if not proxies:
         return [], []
 
     checks, nochecks = [], []
