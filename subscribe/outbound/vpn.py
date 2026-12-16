@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 from outbound.base import OutboundVerifier, VerifyContext
 from outbound.common import wrap
 
@@ -53,7 +55,21 @@ class WireGuardVerifier(OutboundVerifier):
         return None
 
     def duplicate_key(self, item: dict[str, object]) -> tuple[str, object]:
-        return (self.type_name, item.get("private-key", ""), item.get("public-key", ""))
+        # Multi-peer configs carry identity in `peers` (top-level public-key
+        # is usually empty); without it distinct peer sets dedup to one node.
+        peers = json.dumps(
+            item.get("peers", []),
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+            default=str,
+        )
+        return (
+            self.type_name,
+            item.get("private-key", ""),
+            item.get("public-key", ""),
+            peers,
+        )
 
 
 class OpenVPNVerifier(OutboundVerifier):
