@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-18",
+  "verified_at": "2026-12-18T02:53:33Z",
+  "total_candidates": 2,
+  "usable_nodes": 7,
+  "emailnator_diag": {
+    "reachable": true,
+    "status": 200,
+    "error": null,
+    "set_cookie_count": 0,
+    "xsrf_in_headers": false,
+    "challenge_markers": []
+  },
+  "sites": [
+    {
+      "domain": "https://control.topspeedchina.vip",
+      "registered": true,
+      "free_plan": false,
+      "sub_present": true,
+      "nodes_total": 0,
+      "nodes_reachable": 0,
+      "reason": "sub_fetch_empty",
+      "duration_s": 1.9
+    },
+    {
+      "domain": "https://my.hknet.co",
+      "registered": true,
+      "free_plan": false,
+      "sub_present": true,
+      "nodes_total": 7,
+      "nodes_reachable": 7,
+      "reason": "ok",
+      "duration_s": 1.6
+    }
+  ]
+}

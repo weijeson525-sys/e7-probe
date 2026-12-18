@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-18",
+  "ts": "2026-12-18T02:53:29+0000",
+  "elapsed_s": 24.9,
+  "discovered": 5,
+  "probed": 5,
+  "config_ok_count": 2,
+  "candidates": [
+    "https://control.topspeedchina.vip",
+    "https://my.hknet.co"
+  ],
+  "aborted": false,
+  "records": [
+    {
+      "domain": "https://yuka.seia.cc.cd",
+      "fetch_ok": true,
+      "raw_status": 200,
+      "raw_bytes": 472,
+      "verify": false,
+      "invite": true,
+      "recaptcha": false,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": true,
+      "config_ok": false,
+      "reason": "invite_force",
+      "source": "discovery:telegram"
+    },
+    {
+      "domain": "https://control.topspeedchina.vip",
+      "fetch_ok": true,
+      "raw_status": 200,
+      "raw_bytes": 386,
+      "verify": false,
+      "invite": false,
+      "recaptcha": false,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": false,
+      "config_ok": true,
+      "reason": "config_ok",
+      "source": "discovery:telegram"
+    },
+    {
+      "domain": "https://my.hknet.co",
+      "fetch_ok": true,
+      "raw_status": 200,
+      "raw_bytes": 520,
+      "verify": false,
+      "invite": false,
+      "recaptcha": false,
+      "whitelist": [
+        "gmail.com",
+        "qq.com",
+        "163.com",
+        "yahoo.com",
+        "sina.com",
+        "126.com",
+        "outlook.com",
+        "yeah.net",
+        "foxmail.com"
+      ],
+      "api_prefix": "",
+      "validator_blocked": false,
+      "config_ok": true,
+      "reason": "config_ok",
+      "source": "discovery:telegram"
+    },
+    {
+      "domain": "https://xiaodao.us.ci",
+      "fetch_ok": false,
+      "raw_status": 404,
+      "raw_bytes": 0,
+      "verify": true,
+      "invite": true,
+      "recaptcha": true,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": true,
+      "config_ok": false,
+      "reason": "config_unreachable",
+      "source": "discovery:telegram"
+    },
+    {
+      "domain": "https://akding.akdvpn.com",
+      "fetch_ok": true,
+      "raw_status": 200,
+      "raw_bytes": 428,
+      "verify": false,
+      "invite": true,
+      "recaptcha": false,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": true,
+      "config_ok": false,
+      "reason": "invite_force",
+      "source": "discovery:telegram"
+    }
+  ]
+}
