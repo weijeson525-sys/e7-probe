@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-19",
+  "ts": "2026-12-19T02:49:18+0000",
+  "elapsed_s": 10.6,
+  "discovered": 1,
+  "probed": 1,
+  "config_ok_count": 0,
+  "candidates": [],
+  "aborted": false,
+  "records": [
+    {
+      "domain": "https://porn.windd.pics",
+      "fetch_ok": false,
+      "raw_status": 403,
+      "raw_bytes": 0,
+      "verify": null,
+      "invite": null,
+      "recaptcha": null,
+      "whitelist": null,
+      "api_prefix": null,
+      "validator_blocked": null,
+      "config_ok": false,
+      "reason": "blocked_403",
+      "source": "discovery:ygpy"
+    }
+  ]
+}
