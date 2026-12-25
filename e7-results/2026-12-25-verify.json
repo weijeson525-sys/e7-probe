@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-25",
+  "verified_at": "2026-12-25T03:35:20Z",
+  "total_candidates": 3,
+  "usable_nodes": 3,
+  "emailnator_diag": {
+    "reachable": true,
+    "status": 200,
+    "error": null,
+    "set_cookie_count": 0,
+    "xsrf_in_headers": false,
+    "challenge_markers": []
+  },
+  "sites": [
+    {
+      "domain": "https://wm1.top",
+      "registered": true,
+      "free_plan": false,
+      "sub_present": true,
+      "nodes_total": 4,
+      "nodes_reachable": 3,
+      "reason": "ok",
+      "duration_s": 13.7
+    },
+    {
+      "domain": "https://sub.twnetbridge.com",
+      "registered": false,
+      "free_plan": null,
+      "sub_present": false,
+      "nodes_total": 0,
+      "nodes_reachable": 0,
+      "reason": "register_failed",
+      "duration_s": 18.3
+    },
+    {
+      "domain": "https://vnf.nekomura.top",
+      "registered": false,
+      "free_plan": null,
+      "sub_present": false,
+      "nodes_total": 0,
+      "nodes_reachable": 0,
+      "reason": "register_failed",
+      "duration_s": 25.2
+    }
+  ]
+}
