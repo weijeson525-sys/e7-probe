@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-26",
+  "ts": "2026-12-26T03:31:20+0000",
+  "elapsed_s": 10.8,
+  "discovered": 1,
+  "probed": 1,
+  "config_ok_count": 1,
+  "candidates": [
+    "https://salmoncloud.online"
+  ],
+  "aborted": false,
+  "records": [
+    {
+      "domain": "https://salmoncloud.online",
+      "fetch_ok": true,
+      "raw_status": 200,
+      "raw_bytes": 697,
+      "verify": false,
+      "invite": false,
+      "recaptcha": false,
+      "whitelist": [
+        "gmail.com",
+        "qq.com",
+        "163.com",
+        "yahoo.com",
+        "sina.com",
+        "126.com",
+        "outlook.com",
+        "yeah.net",
+        "proton.me",
+        "iCloud.com",
+        "foxmail.com"
+      ],
+      "api_prefix": "",
+      "validator_blocked": false,
+      "config_ok": true,
+      "reason": "config_ok",
+      "source": "discovery:telegram"
+    }
+  ]
+}
