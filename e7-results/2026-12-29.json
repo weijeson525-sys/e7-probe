@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-29",
+  "ts": "2026-12-29T05:03:08+0000",
+  "elapsed_s": 21.6,
+  "discovered": 4,
+  "probed": 4,
+  "config_ok_count": 0,
+  "candidates": [],
+  "aborted": false,
+  "records": [
+    {
+      "domain": "https://1s.bigmeok.me",
+      "fetch_ok": false,
+      "raw_status": 200,
+      "raw_bytes": 9571,
+      "verify": true,
+      "invite": true,
+      "recaptcha": true,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": true,
+      "config_ok": false,
+      "reason": "config_not_json",
+      "source": "discovery:telegram"
+    },
+    {
+      "domain": "https://info.bigmeok.me",
+      "fetch_ok": false,
+      "raw_status": 200,
+      "raw_bytes": 9571,
+      "verify": true,
+      "invite": true,
+      "recaptcha": true,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": true,
+      "config_ok": false,
+      "reason": "config_not_json",
+      "source": "discovery:telegram"
+    },
+    {
+      "domain": "https://htdvpn.com",
+      "fetch_ok": false,
+      "raw_status": 404,
+      "raw_bytes": 0,
+      "verify": true,
+      "invite": true,
+      "recaptcha": true,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": true,
+      "config_ok": false,
+      "reason": "config_unreachable",
+      "source": "discovery:telegram"
+    },
+    {
+      "domain": "https://portal.bigmess.org",
+      "fetch_ok": false,
+      "raw_status": 503,
+      "raw_bytes": 0,
+      "verify": true,
+      "invite": true,
+      "recaptcha": true,
+      "whitelist": [],
+      "api_prefix": "",
+      "validator_blocked": true,
+      "config_ok": false,
+      "reason": "config_unreachable",
+      "source": "discovery:telegram"
+    }
+  ]
+}
